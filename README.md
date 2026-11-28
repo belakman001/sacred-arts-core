@@ -56,7 +56,7 @@ replace this if the core grows past a handful of files.
 
 ## Pilot
 
-The first system built in the core is TBD: Iron → Jade (already designed,
-needs building out) or Jade → Gold (the next design stop). The core grows
-one system at a time; nothing lands here until its design is settled in
-`DESIGN.md`.
+**Iron → Jade** (chosen Nov 28, 2026). The three options are designed at a
+high level but need building out — see the design-session brief in the goal
+workspace (`iron-to-jade-design-session.md`). The core grows one system at a
+time; nothing lands here until its design is settled in `DESIGN.md`.
