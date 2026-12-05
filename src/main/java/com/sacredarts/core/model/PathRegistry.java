@@ -15,7 +15,6 @@ import static com.sacredarts.core.model.Aura.FIRE;
 import static com.sacredarts.core.model.Aura.FORCE;
 import static com.sacredarts.core.model.Aura.LIFE;
 import static com.sacredarts.core.model.Aura.LIGHT;
-import static com.sacredarts.core.model.Aura.SHADOW;
 import static com.sacredarts.core.model.Aura.SWORD;
 import static com.sacredarts.core.model.Aura.WATER;
 import static com.sacredarts.core.model.Aura.WIND;
@@ -32,10 +31,11 @@ import static com.sacredarts.core.model.TechniqueType.ULTIMATE;
  * The 11 launch Paths (DESIGN.md, Launch Paths).
  *
  * Affinities and technique text are from DESIGN.md. Two notes:
- * - DESIGN.md's Path headings describe Twin Stars and Hollow King as
- *   pure-madra Paths; their aura affinities here (Light+Force,
- *   Shadow+Force) follow the launch-pool affinity list, and their
- *   madra type stays PURE (see MadraType).
+ * - Twin Stars and Hollow King are pure-madra Paths with NO aura
+ *   affinities (corrected Dec 4, 2026 — Kaleb: they are not light,
+ *   shadow, or force). The v0.12 changelog's Light+Force /
+ *   Shadow+Force listing was wrong; pure artists gather no ambient
+ *   aura. Their madra type is PURE (see MadraType).
  * - Goldsigns marked proposal in DESIGN.md are flagged with
  *   isGoldsignProposal() (Raging Sky, Mountain's Heart).
  */
@@ -57,7 +57,7 @@ public final class PathRegistry {
                 Collections.emptyList()));
 
         paths.add(new Path("twin-stars", "Path of Twin Stars",
-                affinities(LIGHT, FORCE), MadraType.PURE,
+                affinities(), MadraType.PURE,
                 "Starfield eyes", false,
                 Arrays.asList(
                         of(STRIKER, "Empty Palm", "Palm strike that weakens/slows (disrupts madra)"),
@@ -79,7 +79,7 @@ public final class PathRegistry {
                 Collections.emptyList()));
 
         paths.add(new Path("hollow-king", "Path of the Hollow King",
-                affinities(SHADOW, FORCE), MadraType.PURE,
+                affinities(), MadraType.PURE,
                 "Faint crown shimmer", false,
                 Arrays.asList(
                         of(STRIKER, "Hollow Bolt", "Pure madra projectile, bonus vs. \"magical\" mobs"),
@@ -190,9 +190,9 @@ public final class PathRegistry {
 
     private PathRegistry() {}
 
-    private static Set<Aura> affinities(Aura first, Aura... rest) {
-        Set<Aura> set = EnumSet.of(first, rest);
-        return set;
+    private static Set<Aura> affinities(Aura... auras) {
+        if (auras.length == 0) return Collections.emptySet();
+        return EnumSet.copyOf(Arrays.asList(auras));
     }
 
     public static List<Path> all() {

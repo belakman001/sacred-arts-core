@@ -13,10 +13,11 @@ import java.util.Set;
  * no aura set, while every other type is built from the auras it draws on.
  *
  * Most Paths have their own madra type, named after the Path. Two
- * exceptions, per DESIGN.md's Path headings: Twin Stars and Hollow King
- * are pure-madra Paths, so their madra type is PURE even though the
- * launch-pool affinities list Light+Force / Shadow+Force for the aura
- * they gather. Madra scales are typed by MadraType.
+ * exceptions, per DESIGN.md's Path headings (confirmed by Kaleb
+ * Dec 4, 2026): Twin Stars and Hollow King are pure-madra Paths with
+ * no aura affinities at all — not light, shadow, or force — so their
+ * madra type is PURE and their affinity set is empty. Madra scales
+ * are typed by MadraType.
  */
 public enum MadraType {
     PURE("pure"),

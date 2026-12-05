@@ -116,13 +116,21 @@ public final class Verify {
         boolean affinitiesOk = true;
         Set<Aura> allAuras = EnumSet.allOf(Aura.class);
         for (Path p : paths) {
-            if (p.getAffinities().isEmpty() || !allAuras.containsAll(p.getAffinities())) {
-                affinitiesOk = false;
-            }
+            // Pure Paths (Twin Stars, Hollow King) have NO affinities;
+            // every other Path must have at least one, all within the 12 auras.
+            boolean pure = p.getMadraType().isPure();
+            if (!allAuras.containsAll(p.getAffinities())) affinitiesOk = false;
+            if (pure != p.getAffinities().isEmpty()) affinitiesOk = false;
             if (p.techniquesOf(TechniqueType.ULTIMATE).size() != 1) affinitiesOk = false;
         }
-        check("Every Path's affinities are within the 12 auras, each Path has exactly 1 Ultimate",
+        check("Every Path's affinities are within the 12 auras; pure Paths have none, others have at least one; each Path has exactly 1 Ultimate",
                 affinitiesOk);
+        Path twinStars = PathRegistry.byId("twin-stars");
+        check("Twin Stars: pure, no aura affinities (not Light or Force)",
+                twinStars.getMadraType().isPure() && twinStars.getAffinities().isEmpty());
+        Path hollowKing = PathRegistry.byId("hollow-king");
+        check("Hollow King: pure, no aura affinities (not Shadow or Force)",
+                hollowKing.getMadraType().isPure() && hollowKing.getAffinities().isEmpty());
         Path raging = PathRegistry.byId("raging-sky");
         check("Raging Sky affinities are Water + Wind only (lightning is the expression)",
                 raging.getAffinities().equals(EnumSet.of(Aura.WATER, Aura.WIND)));

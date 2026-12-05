@@ -26,7 +26,9 @@ public final class Path {
                 List<Technique> techniques, List<String> perks) {
         this.id = id;
         this.name = name;
-        this.affinities = Collections.unmodifiableSet(EnumSet.copyOf(affinities));
+        this.affinities = affinities.isEmpty()
+                ? Collections.emptySet()
+                : Collections.unmodifiableSet(EnumSet.copyOf(affinities));
         this.madraType = madraType;
         this.goldsign = goldsign;
         this.goldsignProposal = goldsignProposal;
