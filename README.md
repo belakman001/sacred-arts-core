@@ -56,7 +56,40 @@ replace this if the core grows past a handful of files.
 
 ## Pilot
 
-**Iron → Jade** (chosen Nov 28, 2026). The three options are designed at a
-high level but need building out — see the design-session brief in the goal
-workspace (`iron-to-jade-design-session.md`). The core grows one system at a
-time; nothing lands here until its design is settled in `DESIGN.md`.
+**Iron → Jade — implemented (Dec 4, 2026).** The three advancement
+methods are now in the core as a state machine (`rules/IronToJade`):
+CONDENSE (max Iron level 20, full madra, 20s internal cycle), PILL
+(any Iron level, stage only, 1-minute green-particle window for the
+20s cycle), CONTRACT (Jade+ beast, aura must match the Path; a pathless
+pure artist takes the Path matching the beast's aura, and a Sylvan
+River Seed keeps them on a pure Path). Shared spiral effects (nausea,
+darkness, blindness, slowness) and completion effect (night vision,
+2 minutes) are modeled; Jade grants Jade Sight and a spiraling core,
+pool 60 → 80, cap 20 → 25 (from `Stage`, not hardcoded).
+
+Also implemented:
+- `model/PathRegistry` — all 11 launch Paths with affinities, Goldsigns
+  (flagged as proposal where DESIGN.md says so), techniques, and perks
+  (Aspect Shift, Emerald Wings, Copper Sight, Ore Sense).
+- `model/Aura` / `model/MadraType` — the 12 aura types (no pure ambient
+  aura; pure madra is a madra type, not an aura) and the madra types
+  scales are typed by.
+- `rules/ScaleDrops` — Remnant scale drop table (max 1–12 by stage),
+  25/50/25 roll, "some" ≈ 2/3 of max, Copper edge case, and the Jade
+  pill scale rule (4 matching, pure scales work for anyone).
+- `rules/BeastStages` — sacred beast stage weights (total exactly 100%)
+  and the Jade-or-higher contract minimum.
+- `Verify` — headless main (`com.sacredarts.core.Verify`) asserting the
+  invariants above. Run `./compile.sh`, then
+  `java -cp out com.sacredarts.core.Verify`.
+
+Still open (DECISION NEEDED markers in code — Kaleb to rule):
+- Rounding for "some" = 2/3 of max when the max isn't divisible by 3
+  (e.g. Iron, max 2). Provisional: floor.
+- What happens if the pill's 1-minute window runs out before the 20s
+  of cycling are done (expiry currently = failed attempt, no advancement).
+- Whether the Purge gate still holds for an early pill below level 20
+  (currently assumed yes).
+- Which Path a pathless artist takes when bonding a beast whose aura is
+  shared by several Paths (currently requires an explicit choice).
+- Self-compression scale method (exact method TBD in DESIGN.md).
